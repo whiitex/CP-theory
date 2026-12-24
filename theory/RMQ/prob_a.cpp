@@ -28,7 +28,7 @@ template<typename T> struct RMQ {
 
                 int shift = (int) pow(2, s - 1);
 
-                if (i + (int) pow(2, s - 1) >= n)
+                if (i + shift >= n)
                     memo[i][s] = max(memo[i][s - 1], memo[n - shift][s - 1]);
                 else
                     memo[i][s] = max(memo[i][s - 1], memo[i + shift][s - 1]);

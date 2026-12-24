@@ -8,17 +8,17 @@ using namespace std;
 
 // computing power in O(logn)
 int powerlogn(int b, int exp) {
-    int mul = b;
+    int mul = b % MOD;
     int ans = 1;
     while (exp) {
-        if (exp & 1) ans *= mul;
-        mul *= mul;
+        if (exp & 1) ans = (ans * mul) % MOD;
+        mul = (1ll * mul * mul) % MOD;
         exp /= 2;
     }
     return ans;
 }
 
-// ------------------------ADDITION------------------------ //
+// ----------------------- ADDITION ----------------------- //
 /* Addition module a large number is trivial, because:
  *      a + b (mod m) = (a (mod m) + b (mod m)) (mod m)
  */
@@ -27,7 +27,7 @@ int modadd(int a, int b, int mod) {
 }
 
 
-// ---------------------MULTIPLICATION--------------------- //
+// -------------------- MULTIPLICATION -------------------- //
 /* Multiplication is trivial too, because:
  *      a * b (mod m) = (a (mod m) * b (mod m)) (mod m)
  */
@@ -36,10 +36,10 @@ int modmul(int a, int b, int mod) {
 }
 
 
-// -----------------------SUBTRACTION---------------------- //
+// ---------------------- SUBTRACTION --------------------- //
 /* Subtraction may be a little tricky, since it is not true
  * that the module of a subtraction is equal to subtraction
- * of modules: a negative result may come out.
+ * of modules: a negative result may come out.txt.
  *      a - b (mod m) = (a (mod m) - b(mod m)) (mod m)
  * Mathematically talking:
  *      -a ≡ m-a (mod m)
@@ -51,7 +51,7 @@ int modsub(int a, int b, int mod) {
 }
 
 
-// ------------------------DIVISION------------------------ //
+// ----------------------- DIVISION ----------------------- //
 /* In order to compute
  *      x = a/b (mod m)
  * splitting the operation in the following way is possible:
@@ -66,6 +66,10 @@ int modsub(int a, int b, int mod) {
  */
 int modfract(int a, int b, int mod) {
     return a * (powerlogn(b, mod-2) % mod) % mod;
+}
+
+int inv(int v) {
+    return powerlogn(v, MOD-2) % MOD;
 }
 
 /* It is possible also to generalize the constraint to p.

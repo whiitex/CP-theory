@@ -9,8 +9,8 @@ template<typename T> struct RMQ {
 /* RMQ is the acronym of 'Range Minimum Query'. In this
  * class of problems the task is to answer q question about
  * the minimum (or maximum) value in a slice of an array
- * having n elements. The slice you are supposed to compute
- * is addressed by two values: l (left bound) and r (right bound).
+ * having n elements. The slice you are supposed to compute is
+ * addressed by two values: l (left bound) and r (right bound).
  * Constraints are 0 < n,q <= 1e5.
  */
 
@@ -78,7 +78,7 @@ template<typename T> struct RMQ {
  *    exp such that the range [l, l-1 + 2^exp] is contained in [l,r]
  * 2- from memo[r+1 - 2^exp][exp], that is the second slice, which
  *    can or cannot overlap with the previous one; but this is not
- *    a problem, since min/max function doesnt change their
+ *    a problem, since min/max function doesn't change their
  *    outcome if an input is considered multiple times.
  * Finally, the complete solution is the min/max function of the
  * previously calculated partial solutions.
